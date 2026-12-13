@@ -1,0 +1,6 @@
+# Manda siempre a HTTPS (con candado)
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [L,R=301]

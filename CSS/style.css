@@ -1,0 +1,1498 @@
+/* Portafolio de Manuel - hoja de estilos */
+
+
+/* ---------- colores y fuente ---------- */
+:root {
+    --fondo: #0f172a;
+    --fondo-tarjeta: #1e293b;
+    --texto: #e2e8f0;
+    --texto-suave: #94a3b8;
+    --acento: #38bdf8;
+    --acento-2: #a78bfa;
+    --fuente: 'Poppins', Arial, sans-serif;
+}
+
+
+/* ---------- reset ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--fuente);
+    background: var(--fondo);
+    color: var(--texto);
+}
+
+
+/* ---------- barra de navegación ---------- */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 9%;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.3);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--texto);
+    text-decoration: none;
+}
+
+/* el nombre lleva degradado */
+.logo span {
+    background: linear-gradient(90deg, var(--acento), var(--acento-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.navmenu {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+}
+
+.navmenu a {
+    position: relative;
+    color: var(--texto);
+    font-weight: 500;
+    text-decoration: none;
+    padding: 0.3rem 0;
+    transition: color 0.3s;
+}
+
+/* subrayado que crece con el hover */
+.navmenu a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--acento), var(--acento-2));
+    transition: width 0.3s;
+}
+
+.navmenu a:hover {
+    color: var(--acento);
+}
+
+.navmenu a:hover::after {
+    width: 100%;
+}
+
+/* hamburguesa: solo se ve en pantallas chicas */
+.hamburguesa {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    padding: 0.6rem 0.55rem;
+    background: transparent;
+    border: 2px solid var(--acento);
+    border-radius: 0.5rem;
+    cursor: pointer;
+}
+
+.hamburguesa .barra {
+    display: block;
+    width: 1.6rem;
+    height: 3px;
+    background: var(--acento);
+    border-radius: 2px;
+    transition: transform 0.3s, opacity 0.3s;
+}
+
+/* cuando está abierto se convierte en X */
+.hamburguesa.active .barra:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.hamburguesa.active .barra:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburguesa.active .barra:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+
+/* ---------- inicio ---------- */
+.inicio {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+    padding: 6rem 9% 2rem;   /* arriba deja lugar a la barra fija */
+    background: var(--fondo);
+    color: var(--texto);
+}
+
+.inicio-contenido {
+    flex: 1;
+    max-width: 600px;
+    animation: entrarIzquierda 1s ease-out both;
+}
+
+.inicio-etiqueta {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--acento);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+}
+
+.inicio-contenido h1 {
+    font-size: 3.5rem;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+}
+
+.inicio-contenido h1 span {
+    background: linear-gradient(90deg, var(--acento), var(--acento-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.inicio-texto {
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+}
+
+.btn-inicio {
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    background: var(--acento);
+    color: var(--fondo);
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 2rem;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+button.btn-inicio {
+    border: 0;
+    font-family: inherit;
+    font-size: inherit;
+    cursor: pointer;
+}
+
+.btn-inicio:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 20px var(--acento);
+}
+
+/* redes */
+.inicio-redes {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.inicio-redes a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 2.8rem;
+    height: 2.8rem;
+    font-size: 1.5rem;
+    color: var(--acento);
+    border: 2px solid var(--acento);
+    border-radius: 50%;
+    text-decoration: none;
+    transition: background 0.3s, color 0.3s, transform 0.3s;
+}
+
+.inicio-redes a:hover {
+    background: var(--acento);
+    color: var(--fondo);
+    transform: scale(1.1);
+}
+
+/* foto */
+.inicio-imagen {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: entrarDerecha 1s ease-out 0.3s both;
+}
+
+/* el tamaño de la foto se cambia solo aquí */
+.imagen-wrap {
+    --tam-foto: 350px;
+    position: relative;
+    width: var(--tam-foto);
+    height: var(--tam-foto);
+    flex-shrink: 0;
+    line-height: 0;
+}
+
+.inicio-imagen img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;   /* si la cara se corta, prueba center center */
+    border-radius: 50%;
+    border: 4px solid var(--acento);
+    box-shadow: 0 0 30px rgba(56, 189, 248, 0.5);
+    background: var(--fondo-tarjeta);
+    font-size: 0;                  /* esconde el alt si no carga la imagen */
+}
+
+
+/* ---------- laptop (puro css) ---------- */
+.laptop {
+    position: absolute;
+    bottom: -25px;
+    right: -60px;
+    width: 170px;
+    z-index: 2;
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.5));
+    /* primero aparece con rebote y luego se queda flotando */
+    animation:
+        aparecerLaptop 1s cubic-bezier(0.34, 1.56, 0.64, 1) 0.8s both,
+        flotar 4s ease-in-out 1.8s infinite;
+}
+
+.laptop-pantalla {
+    position: relative;
+    height: 105px;
+    padding: 14px 12px;
+    background: #0b1220;
+    border: 4px solid #94a3b8;
+    border-bottom: none;
+    border-radius: 10px 10px 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* lineas de "código" */
+.linea {
+    display: block;
+    height: 7px;
+    border-radius: 4px;
+    background: var(--acento);
+    width: 0;
+    animation: escribir 3s ease-in-out infinite alternate;
+}
+
+.l1 { --ancho: 70%; animation-delay: 1.8s; }
+.l2 { --ancho: 90%; animation-delay: 2.1s; background: var(--acento-2); margin-left: 12px; }
+.l3 { --ancho: 55%; animation-delay: 2.4s; background: #34d399; margin-left: 12px; }
+.l4 { --ancho: 40%; animation-delay: 2.7s; }
+
+.cursor {
+    width: 6px;
+    height: 12px;
+    background: #fff;
+    animation: parpadeo 0.8s steps(1) infinite;
+}
+
+.laptop-base {
+    height: 10px;
+    width: 116%;
+    margin-left: -8%;
+    background: linear-gradient(#cbd5e1, #64748b);
+    border-radius: 0 0 14px 14px;
+}
+
+
+/* ---------- iconos flotantes ---------- */
+/* llevan .imagen-wrap adelante para ganarle a boxicons */
+.imagen-wrap .icono-flotante {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 3.2rem;
+    height: 3.2rem;
+    padding: 0;
+    font-size: 1.7rem;
+    line-height: 1;
+    text-align: center;
+    color: var(--acento);
+    background: var(--fondo-tarjeta);
+    border: 2px solid var(--acento);
+    border-radius: 50%;
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+    animation: flotar 3.5s ease-in-out infinite;
+}
+
+.imagen-wrap .icono-flotante::before {
+    display: block;
+    line-height: 1;
+}
+
+.ic1 { top: 10px;    left: -25px;  animation-delay: 0s;   }
+.ic2 { top: -15px;   right: 30px;  animation-delay: 0.7s; }
+.ic3 { bottom: 70px; left: -40px;  animation-delay: 1.4s; }
+.ic4 { top: 45%;     right: -35px; animation-delay: 2.1s; }
+
+
+/* ---------- cosas comunes de las secciones ---------- */
+.SobreMi,
+.Actividades,
+.habilidades,
+.Contacto {
+    padding: 6rem 9%;
+    scroll-margin-top: 4rem;   /* para que la barra no tape el título al navegar */
+}
+
+.Actividades {
+    background: var(--fondo-tarjeta);
+}
+
+/* títulos, todos a la izquierda */
+.SobreMi h2,
+.Actividades h2,
+.habilidades h2,
+.Contacto h2 {
+    display: block;
+    width: fit-content;
+    margin: 0 0 0.75rem;
+    font-size: 2.2rem;
+    text-align: left;
+    background: linear-gradient(90deg, var(--acento), var(--acento-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.SobreMi p,
+.Actividades p,
+.Contacto p {
+    max-width: 700px;
+    line-height: 1.7;
+    opacity: 0.9;
+}
+
+/* texto que va debajo del título en Actividades, Habilidades y Contacto */
+p.actividades-intro,
+p.habilidades-intro,
+p.contacto-intro {
+    max-width: 60ch;
+    margin: 0 0 2.5rem;
+    line-height: 1.7;
+    text-align: left;
+    color: var(--texto-suave);
+}
+
+
+/* ---------- sobre mí ---------- */
+.sobre-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    margin-top: 2.5rem;
+}
+
+.sobre-texto h3 {
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+    color: var(--acento);
+}
+
+.sobre-texto p {
+    max-width: none;
+    margin-bottom: 1rem;
+    line-height: 1.8;
+    opacity: 0.9;
+}
+
+.sobre-tarjetas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+}
+
+.tarjeta {
+    padding: 1.5rem;
+    background: var(--fondo-tarjeta);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 1rem;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-6px);
+    border-color: var(--acento);
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
+}
+
+.tarjeta-icono {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 3rem;
+    height: 3rem;
+    margin-bottom: 1rem;
+    font-size: 1.6rem;
+    color: var(--acento);
+    background: var(--fondo);
+    border: 2px solid var(--acento);
+    border-radius: 50%;
+}
+
+.tarjeta h4 {
+    display: inline-block;
+    margin-bottom: 0.4rem;
+    font-size: 1.1rem;
+    background: linear-gradient(90deg, var(--acento), var(--acento-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.tarjeta p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    opacity: 0.85;
+}
+
+
+/* ---------- animación al hacer scroll ----------
+   el script agrega la clase "js" al html y "visible" cuando
+   el elemento entra en pantalla. Si el js falla no se oculta nada */
+.js .revelar {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    transition-delay: var(--retraso, 0s);
+}
+
+.js .revelar.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* las tarjetas ya visibles recuperan su hover rápido */
+.js .tarjeta.visible {
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    transition-delay: 0s;
+}
+
+.js .tarjeta.visible:hover {
+    transform: translateY(-6px);
+}
+
+
+/* ---------- keyframes ---------- */
+@keyframes entrarIzquierda {
+    from { opacity: 0; transform: translateX(-60px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes entrarDerecha {
+    from { opacity: 0; transform: translateX(60px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes aparecerLaptop {
+    from { opacity: 0; transform: translateY(40px) scale(0.3) rotate(-15deg); }
+    to   { opacity: 1; transform: translateY(0) scale(1) rotate(0); }
+}
+
+@keyframes flotar {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-14px); }
+}
+
+@keyframes escribir {
+    0%        { width: 0; }
+    60%, 100% { width: var(--ancho); }
+}
+
+@keyframes parpadeo {
+    50% { opacity: 0; }
+}
+
+@keyframes descargar {
+    0%, 100% { transform: translateY(-2px); }
+    50%      { transform: translateY(3px); }
+}
+
+@keyframes brillo {
+    to { transform: translateX(100%); }
+}
+
+
+/* ---------- actividades ---------- */
+.actividades-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 28px;
+}
+
+.act-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 16px;
+    background: var(--fondo);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.act-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--acento);
+    box-shadow: 0 16px 34px rgba(0, 0, 0, 0.35);
+}
+
+.act-imagen {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #0f1218;
+}
+
+.act-imagen img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.act-card:hover .act-imagen img {
+    transform: scale(1.08);
+}
+
+/* barrita de color abajo de la imagen */
+.act-imagen::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 4px;
+    background: var(--acento);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s ease;
+}
+
+.act-card:hover .act-imagen::after {
+    transform: scaleX(1);
+}
+
+.act-cuerpo {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 22px 22px 24px;
+}
+
+.act-cuerpo h3 {
+    font-size: 1.15rem;
+    margin-bottom: 8px;
+    color: var(--texto);
+}
+
+.act-cuerpo p {
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--texto-suave);
+    margin-bottom: 20px;
+}
+
+.btn-descarga {
+    margin-top: auto;          /* así todos los botones quedan al fondo */
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    border: 2px solid var(--acento);
+    color: var(--acento);
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    background: transparent;
+    transition: background 0.3s ease, color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-descarga i {
+    font-size: 1.2rem;
+}
+
+.btn-descarga:hover,
+.btn-descarga:focus-visible {
+    background: var(--acento);
+    color: #0b0d12;
+}
+
+.btn-descarga:hover i {
+    animation: descargar 0.7s ease infinite;
+}
+
+.btn-descarga:active {
+    transform: scale(0.96);
+}
+
+.btn-descarga:focus-visible {
+    outline: 3px solid var(--acento);
+    outline-offset: 3px;
+}
+
+/* todos los botones de las tarjetas miden lo mismo, sin importar el texto */
+.act-cuerpo .btn-descarga {
+    box-sizing: border-box;
+    justify-content: center;
+    width: 190px;
+    max-width: 100%;
+    padding: 10px 12px;
+    white-space: nowrap;
+}
+
+/* tarjeta de Ecopuntos */
+.act-card--pronto .act-imagen img {
+    filter: saturate(0.9);
+}
+
+.btn-descarga--off {
+    opacity: 0.6;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+
+/* ---------- habilidades ---------- */
+.habilidades-grupo + .habilidades-grupo {
+    margin-top: 3.5rem;
+}
+
+.habilidades-subtitulo {
+    margin: 0 0 1.5rem;
+    font-size: 1.3rem;
+    color: var(--acento);
+}
+
+.habilidades-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.8rem 3rem;
+}
+
+.habilidad-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.6rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.habilidad-top i {
+    margin-right: 0.4rem;
+    font-size: 1.2rem;
+    color: var(--acento);
+    vertical-align: middle;
+}
+
+.habilidad-pct {
+    color: var(--acento);
+    font-variant-numeric: tabular-nums;
+}
+
+/* fondo de la barra */
+.habilidad-pista {
+    height: 12px;
+    background: var(--fondo);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+/* parte que se llena (sin js se ve llena desde el inicio) */
+.habilidad-relleno {
+    position: relative;
+    height: 100%;
+    width: var(--nivel, 0%);
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--acento), var(--acento-2));
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
+}
+
+/* habilidades.js agrega "barras-js" al html: las barras empiezan vacías
+   y se llenan cuando el script le pone "llena" a cada habilidad */
+.barras-js .habilidad-relleno {
+    width: 0;
+    transition: width 1.8s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--retraso, 0s) + 0.2s);
+}
+
+.barras-js .habilidad.llena .habilidad-relleno {
+    width: var(--nivel);
+}
+
+/* para vaciar la barra al instante cuando sale de pantalla */
+.barras-js .habilidad.reiniciar .habilidad-relleno {
+    transition: none;
+}
+
+/* brillo que recorre la barra */
+.habilidad-relleno::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+    transform: translateX(-100%);
+    animation: brillo 2.5s ease-in-out 2.5s infinite;
+}
+
+
+/* ---------- contacto ---------- */
+.contacto-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: stretch;      /* las dos tarjetas miden lo mismo de alto */
+}
+
+/* tarjeta izquierda */
+.contacto-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+    background: var(--fondo-tarjeta);
+    border: 1px solid rgba(56, 189, 248, 0.15);
+    border-radius: 14px;
+    padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.contacto-lista {
+    list-style: none;
+    display: grid;
+    gap: 1.4rem;
+}
+
+.contacto-lista li {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.contacto-icono {
+    flex: none;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 1.5rem;
+    color: var(--acento);
+    background: color-mix(in srgb, var(--acento) 15%, transparent);
+}
+
+.contacto-lista h4 {
+    margin: 0 0 0.15rem;
+    font-size: 1rem;
+}
+
+.contacto-lista p,
+.contacto-lista a {
+    display: block;
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--texto-suave);
+    text-decoration: none;
+    overflow-wrap: anywhere;   /* para que el correo largo no se salga */
+}
+
+.contacto-lista a:hover {
+    color: var(--acento);
+}
+
+.contacto-redes-titulo {
+    margin: 0 0 0.75rem;
+}
+
+.contacto-redes {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.contacto-redes a {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 1.4rem;
+    color: var(--texto);
+    text-decoration: none;
+    border: 1px solid color-mix(in srgb, var(--texto-suave) 40%, transparent);
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.contacto-redes a:hover {
+    background: var(--acento);
+    border-color: var(--acento);
+    color: var(--fondo);
+}
+
+/* tarjeta derecha (formulario) */
+.contacto-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    background: var(--fondo-tarjeta);
+    border: 1px solid rgba(56, 189, 248, 0.15);
+    border-radius: 14px;
+    padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.contacto-form label {
+    display: grid;
+    gap: 0.4rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+/* el mensaje se estira para llenar lo que sobre */
+.contacto-form label:has(textarea) {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.contacto-form input,
+.contacto-form textarea {
+    width: 100%;
+    font: inherit;
+    color: var(--texto);
+    background: var(--fondo);
+    border: 1px solid color-mix(in srgb, var(--texto-suave) 35%, transparent);
+    border-radius: 8px;
+    padding: 0.75rem 0.9rem;
+}
+
+.contacto-form textarea {
+    flex: 1;
+    min-height: 7rem;
+    resize: none;
+}
+
+.contacto-form input:focus-visible,
+.contacto-form textarea:focus-visible,
+.btn-enviar:focus-visible,
+.contacto-redes a:focus-visible {
+    outline: 3px solid var(--acento);
+    outline-offset: 2px;
+}
+
+.btn-enviar {
+    font: inherit;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    align-self: stretch;
+    background: var(--acento);
+    color: var(--fondo);
+    border: 0;
+    border-radius: 8px;
+    padding: 0.85rem 1.75rem;
+    cursor: pointer;
+    transition: filter 0.2s;
+}
+
+.btn-enviar:hover {
+    filter: brightness(1.1);
+}
+
+/* mensaje de "enviado" o error, vacío no ocupa espacio */
+.contacto-estado {
+    margin: 0;
+    font-weight: 600;
+    color: var(--acento);
+}
+
+.contacto-estado:empty {
+    display: none;
+}
+
+
+/* ---------- responsive ---------- */
+@media (max-width: 900px) {
+
+    /* menú */
+    .navbar {
+        padding: 1rem 5%;
+    }
+
+    .hamburguesa {
+        display: flex;
+    }
+
+    .navmenu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.2rem;
+        padding: 1.5rem 0;
+        background: rgba(15, 23, 42, 0.97);
+        border-bottom: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    /* el js le pone "active" al darle click a la hamburguesa */
+    .navmenu.active {
+        display: flex;
+    }
+
+    /* inicio */
+    .inicio {
+        flex-direction: column-reverse;   /* foto arriba, texto abajo */
+        text-align: center;
+        padding: 7rem 5% 3rem;
+    }
+
+    .inicio-contenido h1 {
+        font-size: 2.5rem;
+    }
+
+    .inicio-redes {
+        justify-content: center;
+    }
+
+    .imagen-wrap {
+        --tam-foto: 220px;
+    }
+
+    .laptop {
+        width: 120px;
+        right: -25px;
+        bottom: -20px;
+    }
+
+    .laptop-pantalla {
+        height: 72px;
+        padding: 10px 8px;
+        gap: 5px;
+    }
+
+    .linea {
+        height: 5px;
+    }
+
+    .imagen-wrap .icono-flotante {
+        width: 2.4rem;
+        height: 2.4rem;
+        font-size: 1.2rem;
+    }
+
+    .ic1 { left: -10px; }
+    .ic3 { left: -15px; }
+    .ic4 { right: -15px; }
+
+    /* secciones */
+    .SobreMi,
+    .Actividades,
+    .habilidades,
+    .Contacto {
+        padding: 5rem 5%;
+    }
+
+    .sobre-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .habilidades-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 800px) {
+    .contacto-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .contacto-form textarea {
+        min-height: 9rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .actividades-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 500px) {
+    .sobre-tarjetas {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* para quien tiene las animaciones desactivadas en su sistema */
+@media (prefers-reduced-motion: reduce) {
+    .inicio-contenido,
+    .inicio-imagen,
+    .laptop,
+    .linea,
+    .cursor,
+    .imagen-wrap .icono-flotante {
+        animation: none;
+    }
+
+    .linea {
+        width: var(--ancho);
+    }
+
+    .js .revelar {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .act-card,
+    .act-imagen img,
+    .act-imagen::after,
+    .btn-descarga {
+        transition: none;
+    }
+
+    .btn-descarga:hover i {
+        animation: none;
+    }
+
+    .barras-js .habilidad .habilidad-relleno {
+        transition: none;
+        width: var(--nivel);
+    }
+
+    .habilidad-relleno::after {
+        animation: none;
+    }
+}
+
+/* ---------- CV: botón y ventana ---------- */
+.cv-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.75);
+}
+
+.cv-modal.abierto {
+    display: flex;
+}
+
+.cv-caja {
+    display: flex;
+    flex-direction: column;
+    width: min(900px, 100%);
+    height: 90vh;
+    background: var(--fondo-tarjeta);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.cv-barra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.8rem 1.2rem;
+    color: var(--texto);
+}
+
+.cv-acciones {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.cv-acciones .btn-inicio {
+    padding: 0.5rem 1.2rem;
+}
+
+.cv-cerrar {
+    background: none;
+    border: 0;
+    color: var(--texto);
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.cv-visor {
+    flex: 1;
+    width: 100%;
+    border: 0;
+    background: #fff;
+}
+
+
+/* ---------- FOOTER ---------- */
+.footer {
+    background: var(--fondo-tarjeta);
+    border-top: 1px solid rgba(56, 189, 248, 0.15);
+    padding: 3rem 8% 0;
+    color: var(--texto);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.4fr;
+    gap: 2.5rem;
+}
+
+.footer-col h4 {
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    color: var(--acento);
+}
+
+.footer-texto {
+    margin: 1rem 0;
+    color: var(--texto-suave);
+}
+
+/* redes */
+.footer-redes {
+    display: flex;
+    gap: 0.8rem;
+}
+
+.footer-redes a {
+    width: 2.8rem;
+    height: 2.8rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 1.4rem;
+    color: var(--texto);
+    text-decoration: none;
+    border: 1px solid color-mix(in srgb, var(--texto-suave) 40%, transparent);
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.footer-redes a:hover {
+    background: var(--acento);
+    border-color: var(--acento);
+    color: var(--fondo);
+}
+
+/* menú */
+.footer-menu {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.footer-menu a {
+    color: var(--texto-suave);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.footer-menu a:hover {
+    color: var(--acento);
+}
+
+/* mapa */
+.footer-mapa {
+    width: 100%;
+    height: 200px;
+    border: 0;
+    border-radius: 10px;
+}
+
+/* barra inferior */
+.footer-copy {
+    margin-top: 2.5rem;
+    padding: 1.2rem 0;
+    text-align: center;
+    color: var(--texto-suave);
+    font-size: 0.9rem;
+    border-top: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.footer-copy p {
+    margin: 0.2rem 0;
+}
+
+.footer-copy strong {
+    color: var(--acento);
+}
+
+/* celular: una sola columna */
+@media (max-width: 800px) {
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ---------- LOGIN Y REGISTRO ---------- */
+
+/* botón del menú */
+.btn-cuenta {
+    font: inherit;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: transparent;
+    color: var(--acento);
+    border: 2px solid var(--acento);
+    border-radius: 999px;
+    padding: 0.35rem 1rem;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.btn-cuenta:hover {
+    background: var(--acento);
+    color: var(--fondo);
+}
+
+.btn-cuenta:focus-visible,
+.auth-tab:focus-visible,
+.auth-cerrar:focus-visible,
+.auth-form input:focus-visible {
+    outline: 3px solid var(--acento);
+    outline-offset: 2px;
+}
+
+/* fondo oscuro de la ventana */
+.auth-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.75);
+}
+
+.auth-modal.abierto {
+    display: flex;
+}
+
+/* caja central */
+.auth-caja {
+    position: relative;
+    width: min(420px, 100%);
+    max-height: 95vh;
+    overflow-y: auto;
+    background: var(--fondo-tarjeta);
+    border: 1px solid rgba(56, 189, 248, 0.15);
+    border-radius: 14px;
+    padding: 2.5rem 1.5rem 1.5rem;
+    color: var(--texto);
+}
+
+.auth-cerrar {
+    position: absolute;
+    top: 0.6rem;
+    right: 0.9rem;
+    background: none;
+    border: 0;
+    color: var(--texto);
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+/* pestañas */
+.auth-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.2rem;
+}
+
+.auth-tab {
+    flex: 1;
+    font: inherit;
+    font-weight: 600;
+    padding: 0.6rem;
+    background: transparent;
+    color: var(--texto-suave);
+    border: 0;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+}
+
+.auth-tab.activo {
+    color: var(--acento);
+    border-bottom-color: var(--acento);
+}
+
+/* formularios */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.auth-form label {
+    display: grid;
+    gap: 0.4rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.auth-form input {
+    width: 100%;
+    font: inherit;
+    color: var(--texto);
+    background: var(--fondo);
+    border: 1px solid color-mix(in srgb, var(--texto-suave) 35%, transparent);
+    border-radius: 8px;
+    padding: 0.75rem 0.9rem;
+}
+
+/* el atributo hidden pierde contra display:flex, así que lo reforzamos */
+.auth-form[hidden],
+.auth-sesion[hidden],
+.auth-tabs[hidden] {
+    display: none;
+}
+
+.auth-error {
+    color: #f87171;
+}
+
+/* panel con sesión iniciada */
+.auth-sesion {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    text-align: center;
+}
+
+.auth-sesion .bx-user-circle {
+    font-size: 4rem;
+    color: var(--acento);
+}
+
+.auth-sesion p {
+    color: var(--texto-suave);
+    margin-bottom: 0.8rem;
+}
+
+/* ---------- CONTENIDO BLOQUEADO (sin sesión) ---------- */
+
+/* mensaje azul que sale arriba del login: "Inicia sesión para ver..." */
+.auth-aviso {
+    margin-bottom: 1rem;
+    padding: 0.7rem 0.9rem;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    color: var(--acento);
+    background: color-mix(in srgb, var(--acento) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--acento) 35%, transparent);
+}
+
+/* oculta el mensaje cuando no hay texto */
+.auth-aviso[hidden] {
+    display: none;
+}
+
+/* botón CV con candado (un poco más apagado para que se note bloqueado) */
+.btn-bloqueado {
+    opacity: 0.8;
+}
+
+/* caja con candado que sale en lugar de las actividades cuando no hay sesión */
+.bloqueo-caja {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    max-width: 460px;
+    margin: 0 auto;
+    padding: 2.2rem 1.8rem;
+    text-align: center;
+    background: var(--fondo);
+    border: 1px solid var(--acento);
+    border-radius: 16px;
+}
+
+/* icono del candado */
+.bloqueo-caja > i {
+    font-size: 2.8rem;
+    color: var(--acento);
+}
+
+.bloqueo-caja h3 {
+    font-size: 1.2rem;
+    color: var(--texto);
+}
+
+.Actividades .bloqueo-caja p {
+    margin-bottom: 0.6rem;
+    font-size: 0.95rem;
+    color: var(--texto-suave);
+}
+
+/* botón "Iniciar sesión" dentro de la caja */
+.bloqueo-caja .btn-descarga {
+    align-self: center;
+    margin-top: 0;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+
+/* ---------- ECOPUNTOS: dos fotos en la misma tarjeta ---------- */
+
+/* divide el espacio de la imagen en dos columnas, una para cada foto */
+.act-imagen--doble {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+}
+
+/* las fotos son verticales, así que se recortan desde arriba para que se vea la máquina */
+.act-imagen--doble img {
+    object-position: center top;
+}

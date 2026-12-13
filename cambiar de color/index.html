@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cambiador de Color</title>
+    <!-- CSS interno -->
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            
+        }
+
+       #boton-cambiar {
+            background-color: #007bff;
+            color: red;
+            border-radius: 5px;
+            padding: 10px 20px;
+            width: 128px;
+            height: 64px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+         #boton-cambiar:hover {
+            background-color: olivedrab;
+            color: white;
+        }
+
+
+        #boton-reiniciar {
+            background-color: #007bff;
+            color: red;
+            border-radius: 5px;
+            padding: 10px 20px;
+            width: 128px;
+            height: 64px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+         #boton-reiniciar:hover {
+            background-color: olivedrab;
+            color: white;
+        }
+
+        
+
+        
+    </style>
+</head>
+<body>
+
+    <h1>Color de fondo <span id="codigo-color">#ffffff</span></h1>
+    <button id="boton-cambiar">Cambiar Color</button>
+    <br>
+
+
+    
+   
+    <button id="boton-reiniciar">Reiniciar</button>
+    
+</body>
+<script src="script.js"></script>
+</html>

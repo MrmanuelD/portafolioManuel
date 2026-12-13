@@ -1,0 +1,9 @@
+# credenciales: nunca al repositorio
+php/config.php
+.env
+
+# archivos del sistema / editor
+.vscode/
+Thumbs.db
+desktop.ini
+*.zip
